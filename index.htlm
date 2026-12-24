@@ -1,0 +1,118 @@
+<<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>math</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .player:fullscreen {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        background: #000;
+      }
+      .player:fullscreen .frameWrap {
+        flex: 1 !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .player:fullscreen #gameFrame {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        border: 0 !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Jeux</h1>
+
+      <h2>donne moi des idée de jeux pls</h2>
+
+      <p class="count" id="count"></p>
+
+      <div class="searchRow">
+        <input
+          type="text"
+          id="searchBar"
+          placeholder="Rechercher un jeu... (appuie sur /)"
+          autocomplete="off"
+          onkeyup="searchGame()"
+        />
+        <button class="random" type="button" onclick="randomGame()">
+          Au hasard
+        </button>
+      </div>
+
+      <div class="chips" id="chips"></div>
+    </header>
+
+    <section id="recentBox" class="recent" hidden>
+      <h2>Récemment joués</h2>
+      <div class="menu" id="recent"></div>
+    </section>
+
+    <main>
+      <div class="menu" id="menu"></div>
+      <p class="empty" id="empty" hidden>ya pas ls</p>
+    </main>
+
+    <section id="player" class="player">
+      <div class="playerBar">
+        <strong id="playerTitle"></strong>
+        <div>
+          <button type="button" onclick="toggleFullscreen()">
+            ⛶ Plein écran
+          </button>
+          <button type="button" class="ghost" onclick="closeGame()">
+            ✕ Fermer
+          </button>
+        </div>
+      </div>
+      <div class="frameWrap">
+        <div id="loader" class="loader" hidden>Chargement…</div>
+        <iframe
+          id="gameFrame"
+          title="Jeu"
+          allow="fullscreen; gamepad; autoplay"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+      window.toggleFullscreen = function () {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else {
+          document.getElementById("player").requestFullscreen();
+        }
+      };
+    </script>
+  </body>
+</html>
