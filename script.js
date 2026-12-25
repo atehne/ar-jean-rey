@@ -552,3 +552,45 @@ if (db) {
     if (data.session) loadAdminSuggestions();
   });
 }
+
+// ---------- Nouveaux menus ----------
+
+$("filterToggle").onclick = () => {
+  $("chips").hidden = !$("chips").hidden;
+};
+
+$("suggestionToggle").onclick = () => {
+  $("suggestions").hidden = !$("suggestions").hidden;
+
+  if (!$("suggestions").hidden) {
+    $("suggestions").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+};
+
+// Cacher le bouton administrateur
+$("adminToggle").hidden = true;
+
+// Ouvrir ou fermer avec la touche I
+document.addEventListener("keydown", (e) => {
+  if (
+    e.repeat ||
+    e.ctrlKey ||
+    e.altKey ||
+    e.metaKey ||
+    e.target.closest("input, textarea, select, [contenteditable]")
+  ) return;
+
+  if (e.key.toLowerCase() === "i") {
+    const panel = $("adminPanel");
+    panel.hidden = !panel.hidden;
+
+    if (!panel.hidden) {
+      panel.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  }
+});
+
