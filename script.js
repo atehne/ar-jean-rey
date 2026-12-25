@@ -277,7 +277,7 @@ function renderChips() {
   ];
   const cats = [
     "Tous",
-    "⭐ Favoris",
+    " Favoris",
     ...new Set([...extraCats, ...GAMES.map((g) => g.cat)]),
   ];
   const box = $("chips");
@@ -300,7 +300,7 @@ function render() {
   const q = $("searchBar").value.toLowerCase().trim();
   const list = GAMES.filter((g) => {
     if (q && !g.name.toLowerCase().includes(q)) return false;
-    if (category === "⭐ Favoris") return favs.includes(g.url);
+    if (category === " Favoris") return favs.includes(g.url);
     return (
       category === "Tous" || g.cat.toLowerCase() === category.toLowerCase()
     );
@@ -311,7 +311,7 @@ function render() {
   list.forEach((g) => menu.append(makeCard(g)));
   $("empty").hidden = list.length > 0;
   $("empty").textContent =
-    category === "⭐ Favoris" && !q
+    category === " Favoris" && !q
       ? "Pas encore de favori : clique sur ☆ à côté d'un jeu."
       : "ya pas ls";
   $("count").textContent = GAMES.length + " jeux disponibles";
