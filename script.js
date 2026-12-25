@@ -158,7 +158,6 @@ const GAMES = [
     url: "https://85ytvj.csb.app/",
     cls: "course",
     cat: "Course",
-
     isupdate: true,
   },
   {
