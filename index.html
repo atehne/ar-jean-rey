@@ -49,17 +49,7 @@
 
   <body>
     <header>
-      <div id="updateBanner" class="update-banner">
-        <strong>Mise à jour V4</strong>
-       <span>
-  - Ajout de Diep.io, Karting, Survie aux zombies, Tower Defense, Fish et CHP<br>
-  - Ajout des filtres et de la boîte à idées<br>
-  - Mise à jour du traîneau de Noël<br>
-  - Nouveau design
-        </span>
-        <button onclick="togglePanel('updates')">Voir les détails</button>
-        <button onclick="this.parentElement.hidden = true">Fermer</button>
-      </div>
+      
       <div class="searchRow"><input id="searchBar" placeholder="Rechercher un jeu..." autocomplete="off" oninput="searchGame()"></div>
       <div class="site-actions">
         <button onclick="togglePanel('chips')">Filtres</button>
@@ -68,12 +58,20 @@
         <button onclick="randomGame()">Au hasard</button>
       </div>
       <div class="chips" id="chips" hidden></div>
-      <section id="updates" class="suggestions-section" hidden>
-        <h2>Historique des mises à jour</h2>
-        <h3>V4</h3>
-        <p>Ajout de Diep.io, nouveau design et menus déroulants.</p>
-        <button onclick="togglePanel('updates')">Fermer</button>
-      </section>
+     <section id="updates" class="suggestions-section" hidden>
+  <h2>Historique des mises à jour</h2>
+
+  <h3>V4 - 25/12/2026</h3>
+  <ul>
+    <li>Ajout de Diep.io, Karting, Survie aux zombies, Tower Defense, Fish et CHP</li>
+    <li>Ajout des filtres</li>
+    <li>Ajout de la boîte à idées</li>
+    <li>Mise à jour du traîneau de Noël</li>
+    <li>Nouveau design</li>
+  </ul>
+
+  <button onclick="togglePanel('updates')">Fermer</button>
+</section>
     </header>
 
     <section id="recentBox" class="recent" hidden>
