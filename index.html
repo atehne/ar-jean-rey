@@ -68,7 +68,7 @@
         </button>
       </div>
 
-      <div class="site-actions">   <button id="filterToggle">🔍 Filtres</button>   <button id="suggestionToggle">💡 Proposer une idée</button> </div> <div class="chips" id="chips" hidden></div>
+      <div class="site-actions">   <button id="filterToggle"> Filtres</button>   <button id="suggestionToggle"> Proposer une idée</button> </div> <div class="chips" id="chips" hidden></div>
     </header>
 
     <section id="recentBox" class="recent" hidden>
@@ -107,29 +107,29 @@
 
     <section class="suggestions-section" id="suggestions" hidden>
       <div class="suggestions-heading">
-        <h2>💡 Une idée pour améliorer le site ?</h2>
+        <h2> Une idée pour améliorer le site ?</h2>
         <p>Signale un bug, propose un jeu ou partage une amélioration.</p>
       </div>
       <form id="suggestionForm" class="suggestion-form">
         <label for="suggestionPseudo">Ton pseudo</label>
         <input id="suggestionPseudo" name="pseudo" maxlength="30" required
-          placeholder="Ex : DarkPlayer57" autocomplete="nickname" />
+          placeholder="Ex : michounaruto2" autocomplete="nickname" />
         <label for="suggestionType">Type de suggestion</label>
         <select id="suggestionType" name="type" required>
-          <option value="Bug">🐛 Signaler un bug</option>
-          <option value="Jeu à ajouter">🎮 Proposer un jeu à ajouter</option>
-          <option value="Amélioration">✨ Proposer une amélioration</option>
+          <option value="Bug">Signaler un bug</option>
+          <option value="Jeu à ajouter">Proposer un jeu à ajouter</option>
+          <option value="Amélioration">Proposer une amélioration</option>
         </select>
         <label for="suggestionMessage">Explique ton idée</label>
         <textarea id="suggestionMessage" name="message" rows="4" maxlength="1000"
           required placeholder="Décris ton bug ou ton idée..."></textarea>
-        <button type="submit" id="suggestionSubmit">Envoyer ma suggestion 🚀</button>
+        <button type="submit" id="suggestionSubmit">Envoyer ma suggestion </button>
         <p id="suggestionStatus" class="suggestion-status" role="status"></p>
       </form>
     </section>
 
     <section class="admin-section" id="admin">
-      <button type="button" class="ghost admin-toggle" id="adminToggle">🔐 Espace administrateur</button>
+      <button type="button" class="ghost admin-toggle" id="adminToggle">Espace administrateur</button>
       <div id="adminPanel" class="admin-panel" hidden>
         <h2>Gestion des suggestions</h2>
         <form id="adminLoginForm" class="admin-login">
