@@ -405,12 +405,12 @@ render();
 // 1) Crée un projet sur https://supabase.com
 // 2) Remplace les deux valeurs ci-dessous par Project URL et anon/public key.
 // La clé anon est faite pour être publique : la sécurité est assurée par les règles RLS.
-const SUPABASE_URL = "COLLE_ICI_TON_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON";
+const SUPABASE_URL = "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
+const SUPABASE_ANON_KEY = "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
 const supabaseReady =
   window.supabase &&
   SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_ANON_KEY !== "COLLE_ICI_TA_CLE_ANON";
+  SUPABASE_ANON_KEY !== "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
 const db = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
