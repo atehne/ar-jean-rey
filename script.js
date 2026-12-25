@@ -159,7 +159,7 @@ const GAMES = [
     cls: "course",
     cat: "Course",
 
-    isnew: true,
+    isupdate: true,
   },
   {
     name: "karting",
