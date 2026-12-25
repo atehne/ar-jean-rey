@@ -288,3 +288,24 @@ button.ghost:hover {
 .suggestion-meta { color: var(--muted); font-size: .85rem; }
 .suggestion-item button { padding: 8px 12px; font-size: .9rem; }
 .admin-empty { color: var(--muted); text-align: center; padding: 18px; }
+
+[hidden] {
+  display: none !important;
+}
+
+.site-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px auto;
+}
+
+.chips {
+  max-width: 850px;
+  margin: 15px auto;
+  padding: 15px;
+  background: #222228;
+  border-radius: 14px;
+}
+
