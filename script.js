@@ -194,14 +194,14 @@ const GAMES = [
     cat: "Arcade",
     isnew: true,
   },
-    { name: "Diep.io",
+  { name: "Diep.io",
     url: "https://wmqzvk.csb.app/", 
     cls: "diep", 
     cat: "io", 
     isnew: true 
   },
-    { name: "Doodle Jump",
-    url: "https://945hwc.csb.app/, 
+   { name: "Doodle Jump",
+    url: "https://945hwc.csb.app/", 
     cls: "doodle", 
     cat: "Arcade", 
     isnew: true 
