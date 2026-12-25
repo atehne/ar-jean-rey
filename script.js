@@ -399,3 +399,152 @@ document.addEventListener("keydown", (e) => {
 
 renderChips();
 render();
+
+
+// ---------- Boîte à suggestions (Supabase) ----------
+// 1) Crée un projet sur https://supabase.com
+// 2) Remplace les deux valeurs ci-dessous par Project URL et anon/public key.
+// La clé anon est faite pour être publique : la sécurité est assurée par les règles RLS.
+const SUPABASE_URL = "COLLE_ICI_TON_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON";
+const supabaseReady =
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_ANON_KEY !== "COLLE_ICI_TA_CLE_ANON";
+const db = supabaseReady
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const suggestionForm = $("suggestionForm");
+const suggestionStatus = $("suggestionStatus");
+const adminStatus = $("adminStatus");
+
+function setStatus(element, message, kind = "") {
+  if (!element) return;
+  element.textContent = message;
+  element.className = "suggestion-status" + (kind ? " " + kind : "");
+}
+
+if (suggestionForm) {
+  suggestionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!db) {
+      setStatus(suggestionStatus, "La boîte à suggestions n'est pas encore configurée. Consulte le fichier INSTALLATION.", "error");
+      return;
+    }
+    const submit = $("suggestionSubmit");
+    const pseudo = $("suggestionPseudo").value.trim();
+    const type = $("suggestionType").value;
+    const message = $("suggestionMessage").value.trim();
+    if (!pseudo || !message) {
+      setStatus(suggestionStatus, "Remplis ton pseudo et ta suggestion.", "error");
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = "Envoi...";
+    const { error } = await db.from("suggestions").insert([{ pseudo, type, message }]);
+    submit.disabled = false;
+    submit.textContent = "Envoyer ma suggestion 🚀";
+    if (error) {
+      setStatus(suggestionStatus, "Impossible d'envoyer la suggestion. Réessaie plus tard.", "error");
+      console.error(error);
+      return;
+    }
+    suggestionForm.reset();
+    setStatus(suggestionStatus, "Merci ! Ta suggestion a bien été envoyée. 💜", "success");
+  });
+}
+
+const adminToggle = $("adminToggle");
+if (adminToggle) {
+  adminToggle.addEventListener("click", () => {
+    $("adminPanel").hidden = !$("adminPanel").hidden;
+  });
+}
+
+async function loadAdminSuggestions() {
+  const { data, error } = await db
+    .from("suggestions")
+    .select("id, pseudo, type, message, created_at")
+    .order("created_at", { ascending: false });
+  if (error) {
+    setStatus(adminStatus, "Impossible de charger les suggestions. Vérifie les règles SQL.", "error");
+    console.error(error);
+    return;
+  }
+  $("adminInbox").hidden = false;
+  $("adminLoginForm").hidden = true;
+  $("adminCount").textContent = data.length + " suggestion(s)";
+  const list = $("suggestionList");
+  list.replaceChildren();
+  if (!data.length) {
+    const empty = document.createElement("p");
+    empty.className = "admin-empty";
+    empty.textContent = "Aucune suggestion pour le moment.";
+    list.append(empty);
+    return;
+  }
+  data.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "suggestion-item";
+    const title = document.createElement("h3");
+    title.textContent = item.type + " — " + item.pseudo;
+    const meta = document.createElement("div");
+    meta.className = "suggestion-meta";
+    meta.textContent = new Date(item.created_at).toLocaleString("fr-FR");
+    const message = document.createElement("p");
+    message.textContent = item.message;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "ghost";
+    remove.textContent = "Supprimer";
+    remove.addEventListener("click", async () => {
+      if (!confirm("Supprimer cette suggestion ?")) return;
+      const { error: deleteError } = await db.from("suggestions").delete().eq("id", item.id);
+      if (deleteError) {
+        setStatus(adminStatus, "Suppression impossible.", "error");
+        return;
+      }
+      loadAdminSuggestions();
+    });
+    card.append(title, meta, message, remove);
+    list.append(card);
+  });
+}
+
+const adminLoginForm = $("adminLoginForm");
+if (adminLoginForm) {
+  adminLoginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!db) {
+      setStatus(adminStatus, "Configure d'abord Supabase (voir INSTALLATION).", "error");
+      return;
+    }
+    const { error } = await db.auth.signInWithPassword({
+      email: $("adminEmail").value.trim(),
+      password: $("adminPassword").value
+    });
+    if (error) {
+      setStatus(adminStatus, "Connexion refusée. Vérifie ton e-mail et ton mot de passe.", "error");
+      return;
+    }
+    setStatus(adminStatus, "Connecté.", "success");
+    await loadAdminSuggestions();
+  });
+}
+
+const adminLogout = $("adminLogout");
+if (adminLogout) {
+  adminLogout.addEventListener("click", async () => {
+    await db.auth.signOut();
+    $("adminInbox").hidden = true;
+    $("adminLoginForm").hidden = false;
+    setStatus(adminStatus, "Tu es déconnecté.");
+  });
+}
+
+if (db) {
+  db.auth.getSession().then(({ data }) => {
+    if (data.session) loadAdminSuggestions();
+  });
+}
