@@ -405,15 +405,19 @@ render();
 // 1) Crée un projet sur https://supabase.com
 // 2) Remplace les deux valeurs ci-dessous par Project URL et anon/public key.
 // La clé anon est faite pour être publique : la sécurité est assurée par les règles RLS.
-const SUPABASE_URL = "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
+
+const SUPABASE_URL = "https://woxljspqzqtzzkkypxdd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
+
 const supabaseReady =
   window.supabase &&
   SUPABASE_URL.startsWith("https://") &&
-  SUPABASE_ANON_KEY !== "sb_publishable_c50eC6bQtx7QLPvCeROmmg_hVQBvTcn";
+  SUPABASE_ANON_KEY.startsWith("sb_publishable_");
+
 const db = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
+
 
 const suggestionForm = $("suggestionForm");
 const suggestionStatus = $("suggestionStatus");
