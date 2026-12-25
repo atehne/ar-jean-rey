@@ -289,23 +289,25 @@ button.ghost:hover {
 .suggestion-item button { padding: 8px 12px; font-size: .9rem; }
 .admin-empty { color: var(--muted); text-align: center; padding: 18px; }
 
-[hidden] {
-  display: none !important;
-}
-
-.site-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px auto;
-}
-
-.chips {
-  max-width: 850px;
-  margin: 15px auto;
-  padding: 15px;
-  background: #222228;
-  border-radius: 14px;
-}
-
+/* Design V4 */
+[hidden] { display: none !important; }
+body { background: linear-gradient(135deg,#17151e,#0d0d12) fixed; max-width: 1440px; margin: auto; }
+header, main, .recent { max-width: 1200px; margin: auto; }
+.update-banner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px; border:1px solid #7950ba; border-radius:12px; background:#21182f; margin-bottom:30px; }
+.update-banner strong { color:#c4a5ff; }
+.update-banner button { padding:8px 12px; font-size:.9rem; background:transparent; color:#c4a5ff; }
+#searchBar { width:min(100%,760px); background:#201e29; color:white; border:1px solid #7950ba; border-radius:12px; }
+.site-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.site-actions button { background:#211c30; border:1px solid #7950ba; font-size:1rem; }
+.site-actions button:nth-child(2) { background:var(--purple); }
+.site-actions button:hover { background:var(--purple-hover); }
+main h2, .recent h2 { text-align:left; color:white; font-size:1.3rem; border-left:4px solid var(--purple); padding-left:12px; margin-top:32px; }
+#count { color:var(--muted); font-weight:normal; }
+.menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); max-width:none; gap:14px; }
+.card .play { width:100%; min-height:76px; text-align:left; background:#201e29; border:1px solid #454151; font-size:1rem; }
+.card .play:hover { border-color:var(--purple); background:#302442; }
+.card .ico:empty { display:none; }
+.card .badge { top:5px; left:12px; background:#7542cf; color:white; font-size:.6rem; }
+.card .badge.update { background:#503c80; color:white; }
+.card:has(.badge) .play { padding-top:26px; }
+.chips { padding:12px; background:#191722; border-radius:12px; }
