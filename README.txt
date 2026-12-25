@@ -1,0 +1,5 @@
+MATH V5 — Installation
+1. Sauvegarder la V4. Déployer index.html, style.css, script.js, manifest.json et sw.js ensemble sur un hébergement HTTPS.
+2. Si Supabase V4 existe déjà, exécuter uniquement supabase-v5.sql dans SQL Editor. Sinon exécuter supabase-initial.sql puis la migration. Vérifier l'identifiant administrateur.
+3. Tester la connexion, les suggestions, les modifications de jeux et les jeux externes sur les appareils visés.
+Les favoris et l'historique V4 sont conservés sur la même origine. Les statistiques sont locales et estiment le temps d'ouverture, pas le temps actif. Les jeux externes nécessitent Internet. Les compatibilités et commandes restent à renseigner. Le délai de chargement ne détecte pas toutes les erreurs iframe. La limitation de suggestions côté navigateur n'est pas une protection serveur. Les jeux masqués sont retirés de l'interface mais leurs métadonnées restent publiques. L'installation PWA dépend du navigateur; aucune icône image n'est fournie. Le catalogue local sert de secours; une modification d'URL crée une nouvelle entrée, masquer l'ancienne si nécessaire.
