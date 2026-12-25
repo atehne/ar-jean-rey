@@ -2,11 +2,6 @@
 // Options : isNew: true ("NOUVEAU") et isUpdate: true ("UPDATE")
 // Genres : "Arcade", "io", "Puzzle", "Réflexion", "Stratégie", "Course", "Action", "Survie", "Sport", "Rythme",
 const GAMES = [
-  { name: "Diep.io", url: "https://wmqzvk.csb.app/", 
-    cls: "diep", 
-    cat: "io", 
-    isnew: true 
-  },
   {
     name: "Subway Surfer",
     url: "https://t98tgd.csb.app/",
@@ -199,7 +194,19 @@ const GAMES = [
     cat: "Arcade",
     isnew: true,
   },
-];
+    { name: "Diep.io",
+    url: "https://wmqzvk.csb.app/", 
+    cls: "diep", 
+    cat: "io", 
+    isnew: true 
+  },
+    { name: "Doodle Jump",
+    url: "https://945hwc.csb.app/, 
+    cls: "doodle", 
+    cat: "Arcade", 
+    isnew: true 
+  },
+  ];
 
 // ---------- Sauvegarde locale ----------
 const store = {
