@@ -24,12 +24,12 @@ with check (
 create policy "only admin can read suggestions"
 on public.suggestions for select
 to authenticated
-using (auth.uid() = 'UUID_ADMIN'::uuid);
+using (auth.uid() = '2a5cdc8d-8e86-4b50-9dfc-f3666cb3a95f'::uuid);
 
 create policy "only admin can delete suggestions"
 on public.suggestions for delete
 to authenticated
-using (auth.uid() = 'UUID_ADMIN'::uuid);
+using (auth.uid() = '2a5cdc8d-8e86-4b50-9dfc-f3666cb3a95f'::uuid);
 
 grant insert on public.suggestions to anon, authenticated;
 grant select, delete on public.suggestions to authenticated;
