@@ -2,6 +2,7 @@
 // Options : isNew: true ("NOUVEAU") et isUpdate: true ("UPDATE")
 // Genres : "Arcade", "io", "Puzzle", "Réflexion", "Stratégie", "Course", "Action", "Survie", "Sport", "Rythme",
 const GAMES = [
+  { name: "Diep.io", url: "https://wmqzvk.csb.app/", cls: "diep", cat: "io", isnew: true },
   {
     name: "Subway Surfer",
     url: "https://t98tgd.csb.app/",
@@ -247,7 +248,7 @@ function makeCard(g) {
     const b = document.createElement("span");
     b.className = "badge update";
     b.textContent = "UPDATE";
-    card.append(play, fav);
+    card.append(b);
   } else if (g.isbest) {
     const b = document.createElement("span");
     b.className = "badge best";
@@ -271,13 +272,14 @@ function renderChips() {
     "Stratégie",
     "Course",
     "Action",
+    "Aventure",
     "Survie",
     "Sport",
     "Rythme",
   ];
   const cats = [
     "Tous",
-    " Favoris",
+    "Favoris",
     ...new Set([...extraCats, ...GAMES.map((g) => g.cat)]),
   ];
   const box = $("chips");
@@ -300,7 +302,7 @@ function render() {
   const q = $("searchBar").value.toLowerCase().trim();
   const list = GAMES.filter((g) => {
     if (q && !g.name.toLowerCase().includes(q)) return false;
-    if (category === " Favoris") return favs.includes(g.url);
+    if (category === "Favoris") return favs.includes(g.url);
     return (
       category === "Tous" || g.cat.toLowerCase() === category.toLowerCase()
     );
@@ -311,13 +313,20 @@ function render() {
   list.forEach((g) => menu.append(makeCard(g)));
   $("empty").hidden = list.length > 0;
   $("empty").textContent =
-    category === " Favoris" && !q
+    category === "Favoris" && !q
       ? "Pas encore de favori : clique sur ☆ à côté d'un jeu."
-      : "ya pas ls";
-  $("count").textContent = GAMES.length + " jeux disponibles";
+      : "Aucun jeu trouvé.";
+  $("count").textContent = "(" + list.length + ")";
 
+  const showSections = !q && category === "Tous";
+  const news = GAMES.filter(g => g.isnew);
+  const updated = GAMES.filter(g => g.isupdate);
+  $("newBox").hidden = !showSections || !news.length;
+  $("updatedBox").hidden = !showSections || !updated.length;
+  $("newGames").replaceChildren(...news.map(makeCard));
+  $("updatedGames").replaceChildren(...updated.map(makeCard));
   const rec = recent.map((u) => GAMES.find((g) => g.url === u)).filter(Boolean);
-  $("recentBox").hidden = rec.length === 0;
+  $("recentBox").hidden = rec.length === 0 || !showSections;
   const rbox = $("recent");
   rbox.innerHTML = "";
   rec.forEach((g) => rbox.append(makeCard(g)));
@@ -384,13 +393,14 @@ function toggleFullscreen() {
 }
 
 document.addEventListener("keydown", (e) => {
-  const typing = document.activeElement === $("searchBar");
+  const typing = document.activeElement.matches("input, textarea, select, [contenteditable]");
+  if (!typing && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "i") togglePanel("adminPanel");
   if (e.key === "/" && !typing) {
     e.preventDefault();
     $("searchBar").focus();
   }
   if (e.key === "Escape") {
-    if (typing && $("searchBar").value) {
+    if (document.activeElement === $("searchBar") && $("searchBar").value) {
       $("searchBar").value = "";
       render();
     } else if (current && !document.fullscreenElement) closeGame();
@@ -448,14 +458,14 @@ if (suggestionForm) {
     submit.textContent = "Envoi...";
     const { error } = await db.from("suggestions").insert([{ pseudo, type, message }]);
     submit.disabled = false;
-    submit.textContent = "Envoyer ma suggestion 🚀";
+    submit.textContent = "Envoyer ma suggestion";
     if (error) {
       setStatus(suggestionStatus, "Impossible d'envoyer la suggestion. Réessaie plus tard.", "error");
       console.error(error);
       return;
     }
     suggestionForm.reset();
-    setStatus(suggestionStatus, "Merci ! Ta suggestion a bien été envoyée. 💜", "success");
+    setStatus(suggestionStatus, "Merci ! Ta suggestion a bien été envoyée.", "success");
   });
 }
 
@@ -553,44 +563,9 @@ if (db) {
   });
 }
 
-// ---------- Nouveaux menus ----------
-
-$("filterToggle").onclick = () => {
-  $("chips").hidden = !$("chips").hidden;
-};
-
-$("suggestionToggle").onclick = () => {
-  $("suggestions").hidden = !$("suggestions").hidden;
-
-  if (!$("suggestions").hidden) {
-    $("suggestions").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
-};
-
-// Cacher le bouton administrateur
-$("adminToggle").hidden = true;
-
-// Ouvrir ou fermer avec la touche I
-document.addEventListener("keydown", (e) => {
-  if (
-    e.repeat ||
-    e.ctrlKey ||
-    e.altKey ||
-    e.metaKey ||
-    e.target.closest("input, textarea, select, [contenteditable]")
-  ) return;
-
-  if (e.key.toLowerCase() === "i") {
-    const panel = $("adminPanel");
-    panel.hidden = !panel.hidden;
-
-    if (!panel.hidden) {
-      panel.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-  }
-});
-
+// Ouvrir ou fermer un menu
+function togglePanel(id) {
+  const panel = $(id);
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden && (id === "adminPanel" || id === "suggestions")) panel.scrollIntoView({behavior: "smooth"});
+}
