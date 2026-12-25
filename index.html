@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
@@ -104,6 +104,54 @@
       </div>
     </section>
 
+
+    <section class="suggestions-section" id="suggestions">
+      <div class="suggestions-heading">
+        <h2>💡 Une idée pour améliorer le site ?</h2>
+        <p>Signale un bug, propose un jeu ou partage une amélioration.</p>
+      </div>
+      <form id="suggestionForm" class="suggestion-form">
+        <label for="suggestionPseudo">Ton pseudo</label>
+        <input id="suggestionPseudo" name="pseudo" maxlength="30" required
+          placeholder="Ex : DarkPlayer57" autocomplete="nickname" />
+        <label for="suggestionType">Type de suggestion</label>
+        <select id="suggestionType" name="type" required>
+          <option value="Bug">🐛 Signaler un bug</option>
+          <option value="Jeu à ajouter">🎮 Proposer un jeu à ajouter</option>
+          <option value="Amélioration">✨ Proposer une amélioration</option>
+        </select>
+        <label for="suggestionMessage">Explique ton idée</label>
+        <textarea id="suggestionMessage" name="message" rows="4" maxlength="1000"
+          required placeholder="Décris ton bug ou ton idée..."></textarea>
+        <button type="submit" id="suggestionSubmit">Envoyer ma suggestion 🚀</button>
+        <p id="suggestionStatus" class="suggestion-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <button type="button" class="ghost admin-toggle" id="adminToggle">🔐 Espace administrateur</button>
+      <div id="adminPanel" class="admin-panel" hidden>
+        <h2>Gestion des suggestions</h2>
+        <form id="adminLoginForm" class="admin-login">
+          <label for="adminEmail">Adresse e-mail administrateur</label>
+          <input id="adminEmail" type="email" required autocomplete="username" placeholder="Ton e-mail" />
+          <label for="adminPassword">Mot de passe</label>
+          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Mot de passe" />
+          <button type="submit">Se connecter</button>
+          <p id="adminStatus" class="suggestion-status" role="status"></p>
+        </form>
+        <div id="adminInbox" hidden>
+          <div class="admin-toolbar">
+            <p id="adminCount"></p>
+            <button type="button" class="ghost" id="adminLogout">Déconnexion</button>
+          </div>
+          <div id="suggestionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supabase fournit la base de données et la connexion administrateur. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
     <script>
       window.toggleFullscreen = function () {
