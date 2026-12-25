@@ -241,3 +241,50 @@ button.ghost:hover {
     transform: none;
   }
 }
+
+
+/* Boîte à suggestions */
+.suggestions-section {
+  width: min(94vw, 680px);
+  margin: 42px auto 0;
+  padding: 24px;
+  background: rgba(42, 42, 48, 0.88);
+  border: 1px solid #44404f;
+  border-radius: 18px;
+  text-align: left;
+}
+.suggestions-heading { text-align: center; }
+.suggestions-heading h2 { margin-top: 0; color: #fff; }
+.suggestions-heading p, .suggestion-status { color: var(--muted); }
+.suggestion-form, .admin-login { display: grid; gap: 10px; margin-top: 18px; }
+.suggestion-form label, .admin-login label { font-weight: 700; margin-top: 5px; }
+.suggestion-form input, .suggestion-form select, .suggestion-form textarea,
+.admin-login input {
+  width: 100%; padding: 13px; border: 1px solid #55515f; border-radius: 9px;
+  background: #17171b; color: #fff; font: inherit;
+}
+.suggestion-form textarea { resize: vertical; }
+.suggestion-form input:focus, .suggestion-form select:focus,
+.suggestion-form textarea:focus, .admin-login input:focus {
+  outline: 2px solid var(--purple); border-color: var(--purple);
+}
+.suggestion-status { min-height: 1.2em; margin: 2px 0 0; }
+.suggestion-status.success { color: #86efac; }
+.suggestion-status.error { color: #fca5a5; }
+.admin-section { margin: 22px auto 0; width: min(94vw, 680px); }
+.admin-toggle { font-size: .95rem; padding: 10px 16px; }
+.admin-panel {
+  margin-top: 14px; padding: 20px; border: 1px solid #44404f;
+  border-radius: 16px; background: #222228; text-align: left;
+}
+.admin-panel h2 { margin-top: 0; color: #fff; }
+.admin-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.suggestion-item {
+  margin-top: 12px; padding: 15px; border-radius: 12px;
+  background: #303039; overflow-wrap: anywhere;
+}
+.suggestion-item h3 { margin: 0 0 8px; font-size: 1rem; }
+.suggestion-item p { white-space: pre-wrap; color: #e5e5eb; }
+.suggestion-meta { color: var(--muted); font-size: .85rem; }
+.suggestion-item button { padding: 8px 12px; font-size: .9rem; }
+.admin-empty { color: var(--muted); text-align: center; padding: 18px; }
